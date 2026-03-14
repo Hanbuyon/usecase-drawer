@@ -1,0 +1,170 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f0f2f5;
+}
+
+/* ========== Header ========== */
+.app-header {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%);
+  padding: 16px 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1600px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.header-title-section {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, #e94560, #c23152);
+  border-radius: 12px;
+  color: white;
+  box-shadow: 0 4px 15px rgba(233, 69, 96, 0.4);
+}
+
+.app-title {
+  font-family: 'Cairo', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.app-subtitle {
+  font-family: 'Cairo', sans-serif;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+  font-weight: 500;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ========== Info Bar ========== */
+.info-bar {
+  background: #ffffff;
+  border-bottom: 1px solid #e9ecef;
+  padding: 10px 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.info-bar-content {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 1600px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.info-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  color: white;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.badge-icon {
+  font-size: 14px;
+}
+
+.info-separator {
+  color: #dee2e6;
+  font-size: 16px;
+}
+
+.info-stat {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'Cairo', sans-serif;
+}
+
+.stat-number {
+  font-size: 16px;
+  font-weight: 800;
+  color: #e94560;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: #868e96;
+  font-weight: 600;
+}
+
+.stat-desc {
+  font-size: 12px;
+  color: #868e96;
+  font-weight: 500;
+}
+
+/* ========== Diagram Area ========== */
+.diagram-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+}
+
+/* ========== Footer ========== */
+.app-footer {
+  background: #1a1a2e;
+  padding: 12px 24px;
+  text-align: center;
+}
+
+.app-footer p {
+  font-family: 'Cairo', sans-serif;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+  margin: 0;
+  font-weight: 500;
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .header-title-section {
+    text-align: center;
+  }
+
+  .info-bar-content {
+    justify-content: center;
+  }
+
+  .app-title {
+    font-size: 18px;
+  }
+}

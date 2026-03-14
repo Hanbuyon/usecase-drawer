@@ -1,0 +1,176 @@
+.diagram-viewer {
+    position: relative;
+    flex: 1;
+    background: #ffffff;
+    overflow: hidden;
+    border-radius: 0 0 12px 12px;
+}
+
+.zoom-controls {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(26, 26, 46, 0.9);
+    backdrop-filter: blur(10px);
+    padding: 8px 12px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.zoom-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.zoom-btn:hover {
+    background: rgba(233, 69, 96, 0.6);
+    transform: scale(1.05);
+}
+
+.zoom-btn:active {
+    transform: scale(0.95);
+}
+
+.reset-btn {
+    margin-right: 4px;
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+    padding-right: 12px;
+}
+
+.zoom-level {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 13px;
+    font-weight: 600;
+    min-width: 45px;
+    text-align: center;
+    font-family: 'Cairo', sans-serif;
+}
+
+.diagram-canvas {
+    width: 100%;
+    height: 100%;
+    min-height: calc(100vh - 120px);
+    cursor: grab;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-image:
+        radial-gradient(circle, #e0e0e0 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.diagram-canvas.dragging {
+    cursor: grabbing;
+}
+
+.diagram-content {
+    transition: transform 0.05s linear;
+    padding: 40px;
+}
+
+.diagram-content svg {
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.08));
+}
+
+/* Override mermaid node styles */
+.diagram-content .node rect,
+.diagram-content .node circle,
+.diagram-content .node ellipse,
+.diagram-content .node polygon {
+    stroke: #333333 !important;
+    stroke-width: 2px !important;
+}
+
+.diagram-content .cluster rect {
+    stroke: #555555 !important;
+    stroke-width: 2px !important;
+    stroke-dasharray: 5, 5 !important;
+    rx: 8 !important;
+    ry: 8 !important;
+}
+
+.diagram-content .edgeLabel {
+    font-family: 'Cairo', sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+}
+
+.diagram-content .nodeLabel {
+    font-family: 'Cairo', sans-serif !important;
+    font-weight: 600 !important;
+}
+
+.diagram-content .label {
+    font-family: 'Cairo', sans-serif !important;
+}
+
+/* Loading */
+.diagram-loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    z-index: 20;
+}
+
+.diagram-loading p {
+    font-family: 'Cairo', sans-serif;
+    font-size: 16px;
+    color: #666;
+    font-weight: 600;
+}
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #eee;
+    border-top-color: #e94560;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Error */
+.diagram-error {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff5f5;
+    border: 2px solid #e94560;
+    border-radius: 12px;
+    padding: 20px 30px;
+    z-index: 20;
+}
+
+.diagram-error p {
+    color: #e94560;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
+}
